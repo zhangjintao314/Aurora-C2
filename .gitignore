@@ -1,0 +1,36 @@
+# runtime / generated
+/tools/
+/.tools/
+/.gopath/
+/.gocache/
+/.data/
+/data/
+/dist/
+/agent/dist/
+/agent/bin/
+*.exe
+*.dll
+*.pdb
+*.log
+*.zip
+*.jar
+*.txz
+
+# frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.npm-cache/
+frontend/.tmp/
+.ui-check/
+
+# env / certificates
+.env
+.env.local
+/certs/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

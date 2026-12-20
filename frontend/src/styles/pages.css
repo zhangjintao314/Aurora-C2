@@ -1,0 +1,491 @@
+/* ------------------------------------------------------------------
+   Aurora C2 — feature pages
+   ------------------------------------------------------------------ */
+
+.detail-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- dashboard */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(184px, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 132px;
+  padding: 15px 16px 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #8398ad;
+}
+
+.stat-success .stat-icon {
+  border-color: rgba(61, 220, 151, 0.25);
+  background: rgba(61, 220, 151, 0.06);
+  color: #82e6bd;
+}
+
+.stat-accent .stat-icon {
+  border-color: var(--accent-border);
+  background: rgba(63, 224, 207, 0.06);
+  color: var(--accent);
+}
+
+.stat-value {
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-hint {
+  margin-top: auto;
+  padding-top: 9px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(280px, 0.82fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dashboard-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.recent-agents-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.recent-agents-card > .card-header {
+  padding: 17px 18px 13px;
+  margin-bottom: 0;
+}
+
+.recent-agents-card > .table-wrap {
+  border-top: 1px solid var(--border);
+}
+
+.recent-agents-card > .empty-state {
+  padding: 24px 18px 32px;
+}
+
+.template-copy {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.quick-links-card .card-header {
+  margin-bottom: 9px;
+}
+
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quick-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: background-color 130ms ease;
+}
+
+.quick-link:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.quick-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--accent);
+}
+
+.quick-link strong {
+  display: block;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.quick-link small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.quick-link > svg:last-child {
+  flex: none;
+  margin-left: auto;
+  color: #52677c;
+}
+
+/* ---------------------------------------------------------------- agents list */
+
+.filter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 14px;
+}
+
+.filter-grid .filter-search {
+  flex: 1 1 270px;
+}
+
+.filter-grid > .field:not(.filter-search) {
+  flex: 1 1 135px;
+  min-width: 130px;
+  max-width: 210px;
+}
+
+.filter-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.filter-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.filter-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.agents-table {
+  min-width: 840px;
+}
+
+/* ---------------------------------------------------------------- builds */
+
+.build-form-card > .callout {
+  margin-bottom: 14px;
+}
+
+.build-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.build-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.builds-table {
+  min-width: 940px;
+}
+
+.hash-cell {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hash-value {
+  color: var(--text-soft);
+  font-size: 11.5px;
+}
+
+/* ---------------------------------------------------------------- licenses */
+
+.licenses-table {
+  min-width: 900px;
+}
+
+.license-notes {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.key-cell {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.license-key {
+  color: #a8e6e2;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.license-actions {
+  flex-wrap: nowrap;
+}
+
+.expiry-expired {
+  color: #f3c677;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- users */
+
+.users-table {
+  min-width: 1020px;
+}
+
+.user-email-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.edit-user-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+  background: rgba(8, 15, 24, 0.45);
+}
+
+.edit-user-banner .detail-label {
+  margin-bottom: 1px;
+}
+
+.edit-user-banner strong {
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- customers */
+
+.customers-table {
+  min-width: 780px;
+}
+
+.customer-notes {
+  display: inline-block;
+  max-width: 460px;
+  overflow: hidden;
+  color: var(--text-soft);
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- audit */
+
+.audit-table-wrap {
+  max-height: calc(100vh - 285px);
+  overflow: auto;
+}
+
+.audit-table {
+  min-width: 1080px;
+}
+
+.audit-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #0e1926;
+}
+
+.audit-target {
+  display: inline-block;
+  max-width: 230px;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.audit-details summary {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.audit-details summary:hover {
+  color: var(--accent-bright);
+}
+
+.audit-details[open] summary {
+  margin-bottom: 8px;
+}
+
+.audit-details .code-block {
+  min-width: 280px;
+  max-height: 240px;
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------------- account */
+
+.account-layout {
+  align-items: start;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.profile-head h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.account-id-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.account-profile-card .callout {
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 1240px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .stat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-height: 122px;
+    padding: 13px 13px 12px;
+  }
+
+  .stat-value {
+    font-size: 27px;
+  }
+
+  .dashboard-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .build-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-grid > .field:not(.filter-search) {
+    flex-basis: 140px;
+    max-width: none;
+  }
+
+  .customer-notes {
+    max-width: 240px;
+  }
+
+  .audit-table-wrap {
+    max-height: none;
+  }
+}

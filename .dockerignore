@@ -1,0 +1,25 @@
+# Keep the Docker build context small and free of local secrets/artifacts.
+.git
+.github
+.tools
+.gopath
+.gocache
+.data
+data
+dist
+frontend/node_modules
+frontend/dist
+frontend/.vite
+frontend/.npm-cache
+frontend/.tmp
+agent
+docs
+*.exe
+*.zip
+*.jar
+*.txz
+*.log
+.env
+.env.*
+!.env.example
+certs

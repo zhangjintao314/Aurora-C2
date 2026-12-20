@@ -1,0 +1,65 @@
+name: aurora-c2
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aurora
+      POSTGRES_USER: aurora
+      POSTGRES_PASSWORD: ${AURORA_DB_PASSWORD:?set AURORA_DB_PASSWORD in .env}
+    volumes:
+      - aurora_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aurora -d aurora"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  aurora-server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      AURORA_LISTEN: ":8080"
+      AURORA_DB_DSN: "postgres://aurora:${AURORA_DB_PASSWORD}@postgres:5432/aurora?sslmode=disable"
+      AURORA_JWT_SECRET: ${AURORA_JWT_SECRET:?set AURORA_JWT_SECRET in .env}
+      AURORA_ADMIN_EMAIL: ${AURORA_ADMIN_EMAIL:-admin@aurora.local}
+      AURORA_ADMIN_PASSWORD: ${AURORA_ADMIN_PASSWORD:?set AURORA_ADMIN_PASSWORD in .env}
+      AURORA_DATA_DIR: /data
+      AURORA_AGENT_TEMPLATE: /data/agent-template.exe
+      AURORA_PUBLIC_URL: ${AURORA_PUBLIC_URL:-}
+      AURORA_LOG_LEVEL: ${AURORA_LOG_LEVEL:-info}
+      AURORA_PROXY_BIND: "0.0.0.0"
+      AURORA_PROXY_PORT_MIN: 19000
+      AURORA_PROXY_PORT_MAX: 19100
+    volumes:
+      - aurora_data:/data
+      - ./dist/agent-template.exe:/data/agent-template.exe:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    ports:
+      # Reverse SOCKS5 listeners are reachable only on the host loopback.
+      - "127.0.0.1:19000-19100:19000-19100"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.frontend
+    restart: unless-stopped
+    depends_on:
+      aurora-server:
+        condition: service_healthy
+    ports:
+      - "${AURORA_HTTP_PORT:-80}:80"
+
+volumes:
+  aurora_pgdata:
+  aurora_data:

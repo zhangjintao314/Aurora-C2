@@ -1,0 +1,12 @@
+# Compose override that enables TLS in the bundled nginx.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d --build
+# Requirements: Docker Compose v2.24+ (!override), certs in ./certs, and
+# server_name/certificate paths edited in deploy/nginx/aurora-tls.conf.
+services:
+  frontend:
+    ports: !override
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/aurora-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
